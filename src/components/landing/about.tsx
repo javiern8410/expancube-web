@@ -1,0 +1,115 @@
+import { ExpancubeSymbol } from "@/components/brand/logo";
+import { site } from "@/config/site";
+import { Section } from "./section";
+
+const rows: [string, string, string, string][] = [
+  [
+    "Con quién hablas",
+    "Con el ingeniero que lo programa",
+    "Con un comercial o un jefe de proyecto",
+    "Con nadie: lo haces tú",
+  ],
+  [
+    "Precio",
+    "Cerrado antes de empezar",
+    "Por horas o con extras",
+    "Tu tiempo, cada semana",
+  ],
+  [
+    "Plazos",
+    "Semanas, con entregas semanales",
+    "Meses, según su agenda",
+    "Nunca se termina",
+  ],
+  [
+    "Tamaño del proyecto",
+    "Desde una sola automatización",
+    "Suele haber un mínimo alto",
+    "—",
+  ],
+  [
+    "Al terminar",
+    "El código y los datos son tuyos",
+    "Depende del contrato",
+    "—",
+  ],
+];
+
+export function About() {
+  return (
+    <Section
+      id="nosotros"
+      eyebrow="Quién está detrás"
+      title="Una persona al frente y un equipo de agentes detrás"
+    >
+      <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
+          <div className="flex items-center gap-4">
+            <span className="flex size-16 items-center justify-center rounded-2xl bg-brand-50">
+              <ExpancubeSymbol className="size-10" />
+            </span>
+            <div>
+              <p className="font-display text-xl font-bold">{site.founder}</p>
+              <p className="text-ink-soft">Fundador e ingeniero de software</p>
+            </div>
+          </div>
+          <div className="mt-7 flex flex-col gap-4 text-lg text-ink-soft">
+            <p>
+              Expancube es un estudio pequeño a propósito. Soy {site.founder},
+              ingeniero de software, y me ocupo personalmente de cada proyecto:
+              desde la primera llamada hasta que lo dejo funcionando.
+            </p>
+            <p>
+              Trabajo con un equipo de agentes de inteligencia artificial
+              especializados en desarrollo, diseño, textos y revisión legal. Eso
+              me permite entregar en semanas lo que a una agencia le lleva
+              meses, y cobrar como lo que somos: un estudio pequeño.
+            </p>
+            <p>
+              Lo que no cambia: cada decisión la reviso yo y tú siempre sabes
+              con quién hablas.
+            </p>
+          </div>
+        </div>
+        <div className="overflow-x-auto rounded-3xl border border-brand-100">
+          <table className="w-full min-w-[36rem] border-collapse text-left text-[0.95rem]">
+            <caption className="sr-only">
+              Comparativa entre Expancube, una agencia grande y hacerlo a mano
+            </caption>
+            <thead>
+              <tr className="bg-brand-50">
+                <th scope="col" className="p-4 font-semibold">
+                  <span className="sr-only">Aspecto</span>
+                </th>
+                <th
+                  scope="col"
+                  className="bg-brand-900 p-4 font-semibold text-white"
+                >
+                  Expancube
+                </th>
+                <th scope="col" className="p-4 font-semibold">
+                  Agencia grande
+                </th>
+                <th scope="col" className="p-4 font-semibold">
+                  Seguir a mano
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(([aspect, us, agency, manual]) => (
+                <tr key={aspect} className="border-t border-brand-100">
+                  <th scope="row" className="p-4 font-semibold">
+                    {aspect}
+                  </th>
+                  <td className="bg-brand-50/60 p-4 font-medium">{us}</td>
+                  <td className="p-4 text-ink-soft">{agency}</td>
+                  <td className="p-4 text-ink-soft">{manual}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </Section>
+  );
+}

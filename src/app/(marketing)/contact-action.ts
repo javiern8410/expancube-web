@@ -1,0 +1,77 @@
+"use server";
+
+import { headers } from "next/headers";
+import {
+  InvalidLeadError,
+  type LeadField,
+  submitLead,
+  TooManyLeadsError,
+} from "@/modules/leads";
+
+export type ContactState = {
+  status: "idle" | "ok" | "error";
+  message?: string;
+  fields?: Partial<Record<LeadField, string>>;
+  values?: Record<string, string>;
+};
+
+const MIN_FILL_MS = 2500;
+
+// Driving adapter: translates the HTML form into a use case call.
+export async function contactAction(
+  _prev: ContactState,
+  formData: FormData,
+): Promise<ContactState> {
+  const get = (key: string) => String(formData.get(key) ?? "");
+  const values = {
+    name: get("name"),
+    email: get("email"),
+    company: get("company"),
+    phone: get("phone"),
+    service: get("service"),
+    message: get("message"),
+  };
+
+  // Spam traps: a hidden field bots fill in, and forms sent faster than a human can type.
+  const startedAt = Number(get("started_at"));
+  if (get("website") || (startedAt && Date.now() - startedAt < MIN_FILL_MS)) {
+    return { status: "ok", message: "¡Recibido! Te respondemos muy pronto." };
+  }
+
+  try {
+    await submitLead({
+      ...values,
+      consent: formData.get("consent") === "on",
+      source: (await headers()).get("referer") ?? undefined,
+    });
+    return {
+      status: "ok",
+      message:
+        "¡Recibido! Te escribo en menos de 24 horas laborables para buscar hueco para el diagnóstico.",
+    };
+  } catch (error) {
+    if (error instanceof InvalidLeadError) {
+      return {
+        status: "error",
+        message: "Revisa los campos marcados, por favor.",
+        fields: error.fields,
+        values,
+      };
+    }
+    if (error instanceof TooManyLeadsError) {
+      return {
+        status: "error",
+        message:
+          "Ya hemos recibido varios mensajes tuyos. Te respondemos enseguida; si es urgente, escríbenos por WhatsApp.",
+        values,
+      };
+    }
+    console.error("[contact] unexpected error", error);
+    return {
+      status: "error",
+      message:
+        "No hemos podido enviar el mensaje. Inténtalo de nuevo en un momento o escríbenos por correo o WhatsApp.",
+      values,
+    };
+  }
+}

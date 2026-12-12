@@ -1,0 +1,227 @@
+@import "tailwindcss";
+
+/* Expancube brand tokens (cubecompany/docs/marca/identidad.md). Numbers follow the brand scale. */
+@theme {
+  --color-brand-50: #f3f6ff;
+  --color-brand-100: #e4ebff;
+  --color-brand-200: #cad7ff;
+  --color-brand-300: #a8bdf7;
+  --color-brand-400: #86a0ec;
+  --color-brand-500: #6681db;
+  --color-brand-700: #3450b0;
+  --color-brand-900: #17224f;
+
+  --color-peach-50: #fff6f0;
+  --color-peach-100: #ffe8db;
+  --color-peach-200: #ffd3bc;
+  --color-peach-300: #ffbb97;
+  --color-peach-400: #ffa078;
+  --color-peach-600: #e07445;
+  --color-peach-800: #8c3d18;
+
+  --color-ink: var(--color-brand-900);
+  --color-ink-soft: #3d4770;
+
+  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-funnel-display), var(--font-sans);
+
+  --animate-enter: enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-line: pulse-line 3.2s linear infinite;
+
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  @keyframes pulse-line {
+    0% {
+      top: 0%;
+      opacity: 0;
+    }
+    10%,
+    85% {
+      opacity: 1;
+    }
+    100% {
+      top: 100%;
+      opacity: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-peach-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-peach-200);
+  }
+}
+
+@layer components {
+  .container-page {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .container-page {
+      padding-inline: 2.5rem;
+    }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.75rem 1.4rem;
+    border-radius: 0.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    transition:
+      transform 0.15s ease,
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn-primary {
+    background: var(--color-brand-700);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #2a4496;
+  }
+  .btn-secondary {
+    background: #fff;
+    color: var(--color-brand-900);
+    border: 1.5px solid var(--color-brand-200);
+  }
+  .btn-secondary:hover {
+    border-color: var(--color-brand-400);
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-brand-700);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 0.2rem;
+    background: var(--color-peach-400);
+  }
+
+  .card-lift {
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-brand-300);
+  }
+
+  .flow-dot {
+    position: absolute;
+    left: 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    margin-left: -0.3rem;
+    border-radius: 0.2rem;
+    background: var(--color-peach-400);
+    animation: var(--animate-pulse-line);
+  }
+
+  .prose-legal h2 {
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .prose-legal h3 {
+    font-size: 1.15rem;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .prose-legal p,
+  .prose-legal ul,
+  .prose-legal table {
+    margin-bottom: 1rem;
+  }
+  .prose-legal ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+  .prose-legal li {
+    margin-bottom: 0.35rem;
+  }
+  .prose-legal a {
+    color: var(--color-brand-700);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose-legal table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+  .prose-legal th,
+  .prose-legal td {
+    border: 1px solid var(--color-brand-100);
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose-legal th {
+    background: var(--color-brand-50);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
