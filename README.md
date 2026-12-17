@@ -60,12 +60,18 @@ gh repo create expancube-web --private --source=. --push
 git remote add origin git@github.com:<usuario>/expancube-web.git && git push -u origin main
 ```
 
-## Desplegar (cuando Javier lo apruebe)
+## Desplegar
 
-1. Crea un proyecto en Neon en la región **AWS Europe (Frankfurt)** y copia la cadena de conexión _pooled_.
-2. Importa el repo en Vercel. Añade `DATABASE_URL`, `NEXT_PUBLIC_SITE_URL` (la URL pública) y, si quieres, `LEAD_WEBHOOK_URL`.
-3. Aplica las migraciones contra Neon: `DATABASE_URL=<neon> pnpm db:migrate`.
-4. `vercel.json` ya fija las funciones en `fra1`, junto a la base de datos.
+En producción desde el 2026-12-17: https://expancube-web.vercel.app (Vercel, plan Hobby) con la base de datos
+`expancube-web-db` de Neon (Frankfurt), creada y conectada desde la pestaña Storage de Vercel.
+
+1. Cada push a `main` publica en producción. Las demás ramas generan vistas previas protegidas, sin base de datos
+   (el formulario falla en ellas a propósito, para no mezclar pruebas con contactos reales).
+2. Las migraciones pendientes se aplican solas en el build de producción (`vercel-build` en `package.json`).
+   Si una falla, no se publica.
+3. Las variables de Neon las gestiona la integración. Opcionales: `NEXT_PUBLIC_SITE_URL` (solo si no vale el
+   dominio de producción de Vercel) y `LEAD_WEBHOOK_URL`.
+4. `vercel.json` fija las funciones en `fra1`, junto a la base de datos.
 
 ## Estructura
 
