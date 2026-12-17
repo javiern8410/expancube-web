@@ -1,3 +1,10 @@
+// Vercel exposes the production domain at build time; an explicit URL wins.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
+
 /**
  * Datos de la empresa que aparecen en la web y en los textos legales.
  * Todo lo marcado con PENDIENTE hay que rellenarlo antes de publicar
@@ -6,15 +13,15 @@
 export const site = {
   name: "Expancube",
   tagline: "Automatización y software a medida para pymes",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: siteUrl,
   founder: "Javier",
   since: 2026,
 
   contact: {
     email: "hola@expancube.es", // PENDIENTE: crear el buzón al registrar el dominio
-    // WhatsApp y teléfono en formato internacional, sin "+" ni espacios.
-    whatsapp: "34600000000", // PENDIENTE: número real
-    phoneDisplay: "+34 600 000 000", // PENDIENTE: número real
+    // WhatsApp en formato internacional, sin "+" ni espacios (34 y el número).
+    // Vacío: no se muestra ningún botón de WhatsApp.
+    whatsapp: "" as string, // PENDIENTE: número real
     // Enlace de reserva (Cal.com, Calendly, Google Calendar...). Vacío: el botón
     // lleva al formulario con "Llamada" ya elegida.
     bookingUrl: "",
@@ -25,7 +32,7 @@ export const site = {
 
   legal: {
     // Datos que exige el artículo 10 de la LSSI-CE.
-    holder: "PENDIENTE: nombre y apellidos o razón social",
+    holder: "Javier Nieve Izaguirre",
     taxId: "PENDIENTE: NIF",
     address: "PENDIENTE: domicilio fiscal completo",
     // Solo si es una sociedad: "Inscrita en el Registro Mercantil de ..., tomo, folio, hoja".

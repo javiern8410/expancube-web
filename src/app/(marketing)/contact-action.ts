@@ -62,7 +62,7 @@ export async function contactAction(
       return {
         status: "error",
         message:
-          "Ya hemos recibido varios mensajes tuyos. Te respondemos enseguida; si es urgente, escríbenos por WhatsApp.",
+          "Ya hemos recibido varios mensajes tuyos. Te respondemos enseguida.",
         values,
       };
     }
@@ -70,7 +70,7 @@ export async function contactAction(
     return {
       status: "error",
       message:
-        "No hemos podido enviar el mensaje. Inténtalo de nuevo en un momento o escríbenos por correo o WhatsApp.",
+        "No hemos podido enviar el mensaje. Inténtalo de nuevo en un momento o escríbenos por correo.",
       values,
     };
   }

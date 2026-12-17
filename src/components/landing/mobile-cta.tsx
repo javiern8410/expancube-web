@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { whatsappUrl } from "@/config/site";
+import { site, whatsappUrl } from "@/config/site";
 import { IconWhatsapp } from "./icons";
 
 // Sticky bottom bar on phones: the main action is always one tap away.
@@ -10,15 +10,17 @@ export function MobileCta() {
         <Link href="/#contacto" className="btn btn-primary flex-1">
           Diagnóstico gratis
         </Link>
-        <a
-          href={whatsappUrl()}
-          className="btn btn-secondary px-4"
-          aria-label="Escribir por WhatsApp"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <IconWhatsapp className="size-6 text-[#1f8a4c]" />
-        </a>
+        {site.contact.whatsapp && (
+          <a
+            href={whatsappUrl()}
+            className="btn btn-secondary px-4"
+            aria-label="Escribir por WhatsApp"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <IconWhatsapp className="size-6 text-[#1f8a4c]" />
+          </a>
+        )}
       </div>
     </div>
   );

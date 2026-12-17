@@ -11,14 +11,18 @@ import { ServiceLink } from "./service-link";
 
 export function Contact() {
   const channels = [
-    {
-      icon: <IconWhatsapp className="size-6 text-[#1f8a4c]" />,
-      title: "WhatsApp",
-      text: "La vía más rápida. Escríbenos y te contestamos por ahí.",
-      action: "Abrir WhatsApp",
-      href: whatsappUrl(),
-      external: true,
-    },
+    ...(site.contact.whatsapp
+      ? [
+          {
+            icon: <IconWhatsapp className="size-6 text-[#1f8a4c]" />,
+            title: "WhatsApp",
+            text: "La vía más rápida. Escríbenos y te contestamos por ahí.",
+            action: "Abrir WhatsApp",
+            href: whatsappUrl(),
+            external: true,
+          },
+        ]
+      : []),
     {
       icon: <IconMail className="size-6 text-brand-700" />,
       title: "Correo",

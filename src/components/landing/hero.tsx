@@ -25,15 +25,17 @@ export function Hero() {
               Pedir diagnóstico gratuito
               <IconArrow className="size-5" />
             </Link>
-            <a
-              href={whatsappUrl()}
-              className="btn btn-secondary text-lg"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <IconWhatsapp className="size-5 text-[#1f8a4c]" />
-              Escribir por WhatsApp
-            </a>
+            {site.contact.whatsapp && (
+              <a
+                href={whatsappUrl()}
+                className="btn btn-secondary text-lg"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <IconWhatsapp className="size-5 text-[#1f8a4c]" />
+                Escribir por WhatsApp
+              </a>
+            )}
           </div>
           <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-[0.95rem] text-ink-soft">
             {[
