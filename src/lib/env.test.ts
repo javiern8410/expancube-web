@@ -5,7 +5,10 @@ const valid = { DATABASE_URL: "postgres://app:app@localhost:5432/app" };
 
 describe("parseEnv", () => {
   it("accepts a minimal environment", () => {
-    expect(parseEnv(valid)).toEqual({ ...valid, LEAD_WEBHOOK_URL: undefined });
+    expect(parseEnv(valid)).toEqual({
+      ...valid,
+      LEAD_NOTIFY_FROM: "Expancube <onboarding@resend.dev>",
+    });
   });
 
   it("treats an empty webhook url as not configured", () => {

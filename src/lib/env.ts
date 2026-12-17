@@ -1,11 +1,21 @@
 import { z } from "zod";
 
+const optional = <T extends z.ZodType>(schema: T) =>
+  z
+    .union([schema, z.literal("")])
+    .optional()
+    .transform((value) => value || undefined);
+
 export const envSchema = z.object({
   DATABASE_URL: z.url(),
-  LEAD_WEBHOOK_URL: z
-    .union([z.url(), z.literal("")])
+  LEAD_WEBHOOK_URL: optional(z.url()),
+  RESEND_API_KEY: optional(z.string()),
+  LEAD_NOTIFY_EMAIL: optional(z.email()),
+  LEAD_NOTIFY_FROM: z
+    .string()
     .optional()
-    .transform((value) => value || undefined),
+    .transform((value) => value || "Expancube <onboarding@resend.dev>"),
+  LEAD_ADMIN_URL: optional(z.url()),
 });
 
 export type Env = z.infer<typeof envSchema>;

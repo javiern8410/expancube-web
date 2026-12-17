@@ -1,12 +1,6 @@
 import type { LeadNotifier } from "../application/ports";
 import type { Lead } from "../domain/lead";
-
-const SERVICE_LABEL: Record<Lead["service"], string> = {
-  automation: "Automatización",
-  "custom-software": "Software a medida",
-  call: "Llamada",
-  other: "Otro",
-};
+import { SERVICE_LABEL } from "./service-label";
 
 export function formatLeadText(lead: Lead): string {
   return [
@@ -43,5 +37,3 @@ export function createWebhookLeadNotifier(
     },
   };
 }
-
-export const noopLeadNotifier: LeadNotifier = { notify: async () => {} };
