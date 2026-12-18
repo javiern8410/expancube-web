@@ -35,7 +35,8 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-6 text-sm text-brand-200 md:flex-row md:justify-between">
           <p>
-            © {site.since} {site.name}. {site.legal.holder} · {site.legal.taxId}
+            © {site.since} {site.name}. {site.legal.holder}
+            {site.legal.taxId && ` · ${site.legal.taxId}`}
           </p>
           <p>Hecho en España, con datos alojados en la Unión Europea.</p>
         </div>

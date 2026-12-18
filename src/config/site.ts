@@ -21,7 +21,7 @@ export const site = {
     email: "hola@expancube.es", // PENDIENTE: crear el buzón al registrar el dominio
     // WhatsApp en formato internacional, sin "+" ni espacios (34 y el número).
     // Vacío: no se muestra ningún botón de WhatsApp.
-    whatsapp: "" as string, // PENDIENTE: número real
+    whatsapp: "34629137442" as string,
     // Enlace de reserva (Cal.com, Calendly, Google Calendar...). Vacío: el botón
     // lleva al formulario con "Llamada" ya elegida.
     bookingUrl: "",
@@ -33,8 +33,9 @@ export const site = {
   legal: {
     // Datos que exige el artículo 10 de la LSSI-CE.
     holder: "Javier Nieve Izaguirre",
-    taxId: "PENDIENTE: NIF",
-    address: "PENDIENTE: domicilio fiscal completo",
+    // Vacíos: no se muestran. PENDIENTE: rellenarlos al darse de alta.
+    taxId: "" as string,
+    address: "" as string,
     // Solo si es una sociedad: "Inscrita en el Registro Mercantil de ..., tomo, folio, hoja".
     registry: "",
     lastUpdated: "12 de diciembre de 2026",

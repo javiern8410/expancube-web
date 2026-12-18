@@ -27,8 +27,8 @@ export function HolderData() {
   return (
     <ul>
       <li>Titular: {site.legal.holder}</li>
-      <li>NIF: {site.legal.taxId}</li>
-      <li>Domicilio: {site.legal.address}</li>
+      {site.legal.taxId && <li>NIF: {site.legal.taxId}</li>}
+      {site.legal.address && <li>Domicilio: {site.legal.address}</li>}
       <li>
         Correo electrónico:{" "}
         <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
