@@ -46,7 +46,12 @@ function StructuredData() {
           url: site.url,
           email: site.contact.email,
           telephone: phone,
-          areaServed: { "@type": "Country", name: "España" },
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: site.city,
+            addressCountry: "ES",
+          },
+          areaServed: { "@type": "Country", name: site.country },
           availableLanguage: "es",
           founder: { "@id": founder },
           knowsAbout: [

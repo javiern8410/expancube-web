@@ -38,7 +38,7 @@ export function Footer() {
             © {site.since} {site.name}. {site.legal.holder}
             {site.legal.taxId && ` · ${site.legal.taxId}`}
           </p>
-          <p>Hecho en España, con datos alojados en la Unión Europea.</p>
+          <p>Hecho en Valencia, con datos alojados en la Unión Europea.</p>
         </div>
       </div>
     </footer>

@@ -7,6 +7,8 @@ export function GET() {
     "",
     "> Automatizamos las tareas repetitivas de pymes españolas y creamos software a medida. Precio cerrado, trato directo con el ingeniero y diagnóstico gratuito.",
     "",
+    `Trabajamos desde ${site.city} (${site.country}) para toda España.`,
+    "",
     "## Páginas",
     "",
     `- [Inicio: servicios, ejemplos, forma de trabajar y preguntas frecuentes](${site.url}/)`,

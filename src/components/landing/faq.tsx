@@ -32,7 +32,7 @@ export const faqs = [
   },
   {
     q: "¿Trabajáis en toda España?",
-    a: "Sí. Trabajamos en remoto con empresas de cualquier parte de España y, en español, también de fuera.",
+    a: "Sí. Estamos en Valencia y trabajamos en remoto con empresas de cualquier parte de España y, en español, también de fuera.",
   },
 ];
 
