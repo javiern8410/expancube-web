@@ -1,0 +1,26 @@
+import { site } from "@/config/site";
+
+// Short summary of the site for AI assistants (llmstxt.org).
+export function GET() {
+  const body = [
+    `# ${site.name} · ${site.tagline}`,
+    "",
+    "> Automatizamos las tareas repetitivas de pymes españolas y creamos software a medida. Precio cerrado, trato directo con el ingeniero y diagnóstico gratuito.",
+    "",
+    "## Páginas",
+    "",
+    `- [Inicio: servicios, ejemplos, forma de trabajar y preguntas frecuentes](${site.url}/)`,
+    `- [Aviso legal](${site.url}/aviso-legal)`,
+    `- [Política de privacidad](${site.url}/privacidad)`,
+    `- [Política de cookies](${site.url}/cookies)`,
+    "",
+    "## Contacto",
+    "",
+    `- Formulario: ${site.url}/#contacto`,
+    `- Correo: ${site.contact.email}`,
+    "",
+  ].join("\n");
+  return new Response(body, {
+    headers: { "content-type": "text/plain; charset=utf-8" },
+  });
+}

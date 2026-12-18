@@ -57,7 +57,7 @@ function FooterCol({
       <h2 className="font-sans text-sm font-semibold tracking-normal text-white">
         {title}
       </h2>
-      <ul className="mt-4 flex flex-col gap-2.5">
+      <ul className="mt-4 flex flex-col gap-1">
         {(Array.isArray(children) ? children : [children]).map((child, i) => (
           // biome-ignore lint/suspicious/noArrayIndexKey: static list
           <li key={i}>{child}</li>
@@ -77,7 +77,7 @@ function FooterLink({
   return (
     <Link
       href={href}
-      className="hover:text-white hover:underline underline-offset-4"
+      className="inline-block py-1 hover:text-white hover:underline underline-offset-4"
     >
       {children}
     </Link>

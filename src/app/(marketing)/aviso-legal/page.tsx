@@ -4,7 +4,9 @@ import { HolderData, LegalPage } from "@/components/legal/legal-page";
 import { site } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Aviso legal",
+  title: "Aviso legal y datos del titular",
+  description:
+    "Aviso legal de Expancube: titular del sitio web, condiciones de uso, propiedad intelectual y responsabilidad conforme a la LSSI-CE.",
   alternates: { canonical: "/aviso-legal" },
 };
 

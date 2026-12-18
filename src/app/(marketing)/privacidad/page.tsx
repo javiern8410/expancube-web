@@ -5,6 +5,8 @@ import { site } from "@/config/site";
 
 export const metadata: Metadata = {
   title: "Política de privacidad",
+  description:
+    "Qué datos tratamos cuando contactas con Expancube, para qué, durante cuánto tiempo y cómo ejercer tus derechos.",
   alternates: { canonical: "/privacidad" },
 };
 

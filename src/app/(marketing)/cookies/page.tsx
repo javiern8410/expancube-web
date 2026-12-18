@@ -4,6 +4,8 @@ import { LegalPage } from "@/components/legal/legal-page";
 
 export const metadata: Metadata = {
   title: "Política de cookies",
+  description:
+    "La web de Expancube no instala cookies de analítica ni de publicidad, así que no necesita aviso de aceptación.",
   alternates: { canonical: "/cookies" },
 };
 

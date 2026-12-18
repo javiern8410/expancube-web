@@ -31,19 +31,51 @@ export default function HomePage() {
 }
 
 function StructuredData() {
+  const org = `${site.url}/#organization`;
+  const founder = `${site.url}/#founder`;
+  const phone = site.contact.whatsapp ? `+${site.contact.whatsapp}` : undefined;
   const data = [
     {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      name: site.name,
-      description: site.tagline,
-      url: site.url,
-      email: site.contact.email,
-      areaServed: "ES",
-      availableLanguage: "es",
-      knowsAbout: [
-        "Automatización de procesos",
-        "Desarrollo de software a medida",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": org,
+          name: site.name,
+          description: site.tagline,
+          url: site.url,
+          email: site.contact.email,
+          telephone: phone,
+          areaServed: { "@type": "Country", name: "España" },
+          availableLanguage: "es",
+          founder: { "@id": founder },
+          knowsAbout: [
+            "Automatización de procesos",
+            "Desarrollo de software a medida",
+          ],
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            email: site.contact.email,
+            telephone: phone,
+            availableLanguage: "es",
+          },
+        },
+        {
+          "@type": "Person",
+          "@id": founder,
+          name: site.legal.holder,
+          jobTitle: "Fundador",
+          worksFor: { "@id": org },
+        },
+        {
+          "@type": "WebSite",
+          "@id": `${site.url}/#website`,
+          name: site.name,
+          url: site.url,
+          inLanguage: "es",
+          publisher: { "@id": org },
+        },
       ],
     },
     {
