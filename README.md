@@ -34,7 +34,7 @@ Sin base de datos la web se ve igual; solo falla el envío del formulario.
 
 Cada solicitud se guarda en la tabla `leads`. Hay dos avisos opcionales, que se pueden combinar:
 
-- **Correo (Resend):** pon `RESEND_API_KEY` y `LEAD_NOTIFY_EMAIL`. Resend guarda sus datos en EE. UU., así que el
+- **Correo (Resend):** pon `RESEND_API_KEY` (en Vercel se llama `EXPAND_CUBE_RESEND`; vale cualquiera de los dos) y `LEAD_NOTIFY_EMAIL`. Resend guarda sus datos en EE. UU., así que el
   correo no lleva datos personales: solo el servicio pedido y el enlace de `LEAD_ADMIN_URL` para ver la solicitud.
   Sin dominio verificado, solo se puede enviar al correo con el que se creó la cuenta de Resend. Con el dominio
   verificado, cambia el remitente en `LEAD_NOTIFY_FROM`.

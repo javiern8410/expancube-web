@@ -23,6 +23,19 @@ describe("parseEnv", () => {
     );
   });
 
+  it("reads the Resend key from its Vercel alias", () => {
+    expect(
+      parseEnv({ ...valid, EXPAND_CUBE_RESEND: "re_alias" }).RESEND_API_KEY,
+    ).toBe("re_alias");
+    expect(
+      parseEnv({
+        ...valid,
+        RESEND_API_KEY: "re_main",
+        EXPAND_CUBE_RESEND: "re_alias",
+      }).RESEND_API_KEY,
+    ).toBe("re_main");
+  });
+
   it("rejects a missing database url", () => {
     expect(() => parseEnv({})).toThrow(/DATABASE_URL/);
   });

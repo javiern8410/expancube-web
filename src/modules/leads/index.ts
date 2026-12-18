@@ -17,7 +17,7 @@ function leadNotifier() {
   // Half-configured email must be visible in the logs, not silently off.
   if (Boolean(apiKey) !== Boolean(to)) {
     console.warn(
-      "[leads] email off: set both RESEND_API_KEY and LEAD_NOTIFY_EMAIL",
+      "[leads] email off: set both RESEND_API_KEY (or EXPAND_CUBE_RESEND) and LEAD_NOTIFY_EMAIL",
     );
   }
   return combineNotifiers([

@@ -20,8 +20,17 @@ export const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
+/** Other names accepted for a variable, as they were set in Vercel. */
+const aliases: Record<string, string> = {
+  RESEND_API_KEY: "EXPAND_CUBE_RESEND",
+};
+
 export function parseEnv(source: Record<string, string | undefined>): Env {
-  const result = envSchema.safeParse(source);
+  const resolved = { ...source };
+  for (const [name, alias] of Object.entries(aliases)) {
+    resolved[name] ||= source[alias];
+  }
+  const result = envSchema.safeParse(resolved);
   if (!result.success) {
     throw new Error(
       `Invalid environment variables:\n${z.prettifyError(result.error)}`,
