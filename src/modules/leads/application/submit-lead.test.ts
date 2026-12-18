@@ -1,7 +1,16 @@
 import { describe, expect, it, vi } from "vitest";
-import { InvalidLeadError, type Lead, TooManyLeadsError } from "../domain/lead";
+import {
+  InvalidLeadError,
+  type Lead,
+  LeadsOverloadedError,
+  TooManyLeadsError,
+} from "../domain/lead";
 import { createInMemoryLeadRepository } from "../infrastructure/in-memory-lead-repository";
-import { makeSubmitLead, type SubmitLeadDeps } from "./submit-lead";
+import {
+  MAX_LEADS_PER_HOUR,
+  makeSubmitLead,
+  type SubmitLeadDeps,
+} from "./submit-lead";
 
 const now = new Date("2026-12-12T10:00:00Z");
 let seq = 0;
@@ -80,5 +89,13 @@ describe("submitLead", () => {
     await expect(submit(valid)).resolves.toHaveProperty("id");
     expect(repository.leads).toHaveLength(1);
     expect(onNotifyError).toHaveBeenCalledOnce();
+  });
+  it("stops accepting requests when the whole form is flooded", async () => {
+    const { submit, repository } = setup();
+    for (let i = 0; i < MAX_LEADS_PER_HOUR; i++) {
+      await submit({ ...valid, email: `flood-${i}@example.com` });
+    }
+    await expect(submit(valid)).rejects.toBeInstanceOf(LeadsOverloadedError);
+    expect(repository.leads).toHaveLength(MAX_LEADS_PER_HOUR);
   });
 });

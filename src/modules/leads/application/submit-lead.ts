@@ -1,7 +1,14 @@
-import { createLead, type LeadInput, TooManyLeadsError } from "../domain/lead";
+import {
+  createLead,
+  type LeadInput,
+  LeadsOverloadedError,
+  TooManyLeadsError,
+} from "../domain/lead";
 import type { Clock, IdGenerator, LeadNotifier, LeadRepository } from "./ports";
 
 export const MAX_LEADS_PER_EMAIL_PER_HOUR = 3;
+/** Far above real traffic for a small business: only a flood reaches it. */
+export const MAX_LEADS_PER_HOUR = 30;
 const HOUR_MS = 60 * 60 * 1000;
 
 export type SubmitLeadDeps = {
@@ -17,11 +24,17 @@ export function makeSubmitLead(deps: SubmitLeadDeps) {
     const now = deps.clock.now();
     const lead = createLead(input, deps.ids.next(), now);
 
-    const recent = await deps.repository.countByEmailSince(
-      lead.email,
-      new Date(now.getTime() - HOUR_MS),
-    );
-    if (recent >= MAX_LEADS_PER_EMAIL_PER_HOUR) throw new TooManyLeadsError();
+    const hourAgo = new Date(now.getTime() - HOUR_MS);
+    const [recentFromEmail, recentFromAnyone] = await Promise.all([
+      deps.repository.countByEmailSince(lead.email, hourAgo),
+      deps.repository.countSince(hourAgo),
+    ]);
+    if (recentFromEmail >= MAX_LEADS_PER_EMAIL_PER_HOUR) {
+      throw new TooManyLeadsError();
+    }
+    if (recentFromAnyone >= MAX_LEADS_PER_HOUR) {
+      throw new LeadsOverloadedError();
+    }
 
     await deps.repository.save(lead);
 

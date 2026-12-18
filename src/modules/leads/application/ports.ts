@@ -4,6 +4,8 @@ import type { Lead } from "../domain/lead";
 export interface LeadRepository {
   save(lead: Lead): Promise<void>;
   countByEmailSince(email: string, since: Date): Promise<number>;
+  /** All leads created since the date, from anyone. */
+  countSince(since: Date): Promise<number>;
 }
 
 /** Tells Javier there is a new request (webhook, email...). Best effort. */

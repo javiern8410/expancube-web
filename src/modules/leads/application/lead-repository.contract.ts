@@ -49,5 +49,17 @@ export function leadRepositoryContract(
       ).toBe(1);
       expect(await repository.countByEmailSince(email, new Date(0))).toBe(2);
     });
+
+    it("counts the leads of every email since the given date", async () => {
+      const repository = await create();
+      // A random instant far in the future, so other data never interferes.
+      const start = Date.UTC(3000, 0, 1) + Math.floor(Math.random() * 1e12);
+      await repository.save(lead(`${unique()}@example.com`, new Date(start)));
+      await repository.save(
+        lead(`${unique()}@example.com`, new Date(start + 1000)),
+      );
+      expect(await repository.countSince(new Date(start))).toBe(2);
+      expect(await repository.countSince(new Date(start + 1))).toBe(1);
+    });
   });
 }

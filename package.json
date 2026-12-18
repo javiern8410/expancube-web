@@ -19,6 +19,7 @@
     "test:int": "vitest run -c vitest.int.config.ts"
   },
   "dependencies": {
+    "botid": "1.5.15",
     "drizzle-orm": "0.45.4",
     "next": "16.5.1",
     "pg": "8.23.1",

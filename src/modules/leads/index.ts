@@ -48,6 +48,7 @@ export {
   InvalidLeadError,
   type LeadField,
   type LeadInput,
+  LeadsOverloadedError,
   SERVICES,
   type Service,
   TooManyLeadsError,

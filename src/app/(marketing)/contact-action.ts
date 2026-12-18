@@ -1,9 +1,11 @@
 "use server";
 
+import { checkBotId } from "botid/server";
 import { headers } from "next/headers";
 import {
   InvalidLeadError,
   type LeadField,
+  LeadsOverloadedError,
   submitLead,
   TooManyLeadsError,
 } from "@/modules/leads";
@@ -31,6 +33,18 @@ export async function contactAction(
     service: get("service"),
     message: get("message"),
   };
+
+  // Invisible challenge solved by the browser (Vercel BotID). Real people
+  // never see it; a blocked person still gets a way to reach us.
+  const verification = await checkBotId();
+  if (verification.isBot) {
+    return {
+      status: "error",
+      message:
+        "No hemos podido verificar el envío. Recarga la página e inténtalo de nuevo, o escríbenos por correo.",
+      values,
+    };
+  }
 
   // Spam traps: a hidden field bots fill in, and forms sent faster than a human can type.
   const startedAt = Number(get("started_at"));
@@ -63,6 +77,15 @@ export async function contactAction(
         status: "error",
         message:
           "Ya hemos recibido varios mensajes tuyos. Te respondemos enseguida.",
+        values,
+      };
+    }
+    if (error instanceof LeadsOverloadedError) {
+      console.error("[contact] hourly limit reached: possible flood");
+      return {
+        status: "error",
+        message:
+          "Ahora mismo estamos recibiendo demasiados mensajes. Inténtalo dentro de un rato o escríbenos por correo.",
         values,
       };
     }

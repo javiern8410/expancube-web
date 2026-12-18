@@ -14,6 +14,9 @@ export function createInMemoryLeadRepository() {
         (lead) => lead.email === email && lead.createdAt >= since,
       ).length;
     },
+    async countSince(since) {
+      return leads.filter((lead) => lead.createdAt >= since).length;
+    },
   };
   return repository;
 }

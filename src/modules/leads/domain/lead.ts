@@ -30,6 +30,14 @@ export class TooManyLeadsError extends Error {
   }
 }
 
+/** The form is receiving more requests than a real audience would send. */
+export class LeadsOverloadedError extends Error {
+  constructor() {
+    super("Too many contact requests overall");
+    this.name = "LeadsOverloadedError";
+  }
+}
+
 export type Lead = {
   readonly id: string;
   readonly name: string;

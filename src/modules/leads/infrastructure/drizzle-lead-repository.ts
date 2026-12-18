@@ -15,4 +15,11 @@ export const drizzleLeadRepository: LeadRepository = {
       .where(and(eq(leads.email, email), gte(leads.createdAt, since)));
     return row?.value ?? 0;
   },
+  async countSince(since) {
+    const [row] = await db()
+      .select({ value: count() })
+      .from(leads)
+      .where(gte(leads.createdAt, since));
+    return row?.value ?? 0;
+  },
 };
