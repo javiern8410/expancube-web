@@ -5,7 +5,7 @@ import { site } from "@/config/site";
 export function Footer() {
   return (
     <footer className="bg-brand-900 text-brand-100">
-      <div className="container-page grid gap-10 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="container-page grid gap-10 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
           <Logo inverted />
           <p className="mt-4 text-brand-200">

@@ -147,7 +147,7 @@ export function ContactForm() {
                 value={s.value}
                 checked={service === s.value}
                 onChange={() => setService(s.value)}
-                className="size-4 accent-brand-700"
+                className="size-4 shrink-0 accent-brand-700"
               />
               {s.label}
             </label>

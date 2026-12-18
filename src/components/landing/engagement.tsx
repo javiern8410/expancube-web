@@ -55,10 +55,10 @@ export function Engagement() {
             key={plan.name}
             className={`flex flex-col rounded-3xl border p-8 ${plan.highlight ? "border-brand-700 bg-white ring-2 ring-brand-700" : "border-peach-200 bg-white"}`}
           >
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h3 className="text-xl">{plan.name}</h3>
               {plan.highlight && (
-                <span className="rounded-full bg-peach-100 px-3 py-1 text-sm font-semibold text-peach-800">
+                <span className="whitespace-nowrap rounded-full bg-peach-100 px-3 py-1 text-sm font-semibold text-peach-800">
                   Por aquí se empieza
                 </span>
               )}

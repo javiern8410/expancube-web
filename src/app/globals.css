@@ -213,6 +213,49 @@
   .prose-legal th {
     background: var(--color-brand-50);
   }
+  /* Privacy table: each row becomes a card on phones, with the column as label. */
+  @media (max-width: 639px) {
+    .prose-legal table.stack-on-phones thead {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .prose-legal table.stack-on-phones,
+    .prose-legal table.stack-on-phones tbody,
+    .prose-legal table.stack-on-phones tr,
+    .prose-legal table.stack-on-phones td {
+      display: block;
+    }
+    .prose-legal table.stack-on-phones tr {
+      border: 1px solid var(--color-brand-100);
+      border-radius: 1rem;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .prose-legal table.stack-on-phones td {
+      border: 0;
+      border-top: 1px solid var(--color-brand-100);
+    }
+    .prose-legal table.stack-on-phones td:first-child {
+      border-top: 0;
+      background: var(--color-brand-50);
+      font-weight: 600;
+    }
+    .prose-legal table.stack-on-phones td::before {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--color-ink-soft);
+    }
+    .prose-legal table.stack-on-phones td:nth-child(2)::before {
+      content: "Base legal";
+    }
+    .prose-legal table.stack-on-phones td:nth-child(3)::before {
+      content: "Cuánto tiempo";
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

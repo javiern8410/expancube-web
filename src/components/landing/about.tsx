@@ -71,7 +71,34 @@ export function About() {
             </p>
           </div>
         </div>
-        <div className="overflow-x-auto rounded-3xl border border-brand-100">
+        {/* Phones: one card per aspect, so nothing hides behind a sideways scroll. */}
+        <ul className="flex flex-col gap-3 sm:hidden">
+          {rows.map(([aspect, us, agency, manual]) => (
+            <li
+              key={aspect}
+              className="overflow-hidden rounded-2xl border border-brand-100"
+            >
+              <p className="bg-brand-50 px-4 py-3 font-semibold">{aspect}</p>
+              <dl className="divide-y divide-brand-100 text-[0.95rem]">
+                <div className="flex gap-3 bg-brand-900 px-4 py-3 text-white">
+                  <dt className="w-28 shrink-0 font-semibold">Expancube</dt>
+                  <dd className="font-medium">{us}</dd>
+                </div>
+                <div className="flex gap-3 px-4 py-3">
+                  <dt className="w-28 shrink-0 text-ink-soft">
+                    Agencia grande
+                  </dt>
+                  <dd className="text-ink-soft">{agency}</dd>
+                </div>
+                <div className="flex gap-3 px-4 py-3">
+                  <dt className="w-28 shrink-0 text-ink-soft">Seguir a mano</dt>
+                  <dd className="text-ink-soft">{manual}</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+        <div className="hidden overflow-x-auto rounded-3xl border border-brand-100 sm:block">
           <table className="w-full min-w-[36rem] border-collapse text-left text-[0.95rem]">
             <caption className="sr-only">
               Comparativa entre Expancube, una agencia grande y hacerlo a mano

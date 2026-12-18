@@ -43,7 +43,7 @@ export default function PrivacidadPage() {
       </p>
 
       <h2>3. Para qué y con qué base legal</h2>
-      <table>
+      <table className="stack-on-phones">
         <thead>
           <tr>
             <th scope="col">Finalidad</th>
