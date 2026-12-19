@@ -5,6 +5,7 @@ import { IconMenu } from "./icons";
 const nav = [
   { href: "/#servicios", label: "Servicios" },
   { href: "/#ejemplos", label: "Ejemplos" },
+  { href: "/#calculadora", label: "Calculadora" },
   { href: "/#como-trabajamos", label: "Cómo trabajamos" },
   { href: "/#preguntas", label: "Preguntas" },
 ];
@@ -18,13 +19,13 @@ export function Header() {
         </Link>
         <nav
           aria-label="Principal"
-          className="hidden items-center gap-8 lg:flex"
+          className="hidden items-center gap-5 lg:flex xl:gap-8"
         >
           {nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="font-medium text-ink-soft transition-colors hover:text-brand-700"
+              className="whitespace-nowrap font-medium text-ink-soft transition-colors hover:text-brand-700"
             >
               {item.label}
             </Link>
@@ -33,7 +34,7 @@ export function Header() {
         <div className="flex items-center gap-2">
           <Link
             href="/#contacto"
-            className="btn btn-primary hidden sm:inline-flex"
+            className="btn btn-primary hidden whitespace-nowrap sm:inline-flex"
           >
             Pedir diagnóstico gratis
           </Link>
