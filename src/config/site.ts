@@ -46,5 +46,5 @@ export const site = {
 } as const;
 
 export const whatsappUrl = (
-  text = "Hola, Javier. Quiero contarte qué nos quita tiempo en la empresa.",
+  text = "Hola. Quiero contaros qué nos quita tiempo en la empresa.",
 ) => `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`;

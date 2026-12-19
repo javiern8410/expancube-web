@@ -61,9 +61,8 @@ export function Contact() {
             Cuéntanos qué os quita tiempo
           </h2>
           <p className="mt-5 text-lg text-ink-soft">
-            Con dos líneas basta. Te respondo yo, {site.founder}, en{" "}
-            {site.contact.responseTime}, y buscamos hueco para el diagnóstico
-            gratuito.
+            Con dos líneas basta. Te respondemos en {site.contact.responseTime},
+            y buscamos hueco para el diagnóstico gratuito.
           </p>
 
           <div className="mt-8 flex flex-col gap-3">

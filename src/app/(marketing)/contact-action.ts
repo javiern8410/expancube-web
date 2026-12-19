@@ -61,7 +61,7 @@ export async function contactAction(
     return {
       status: "ok",
       message:
-        "¡Recibido! Te escribo en menos de 24 horas laborables para buscar hueco para el diagnóstico.",
+        "¡Recibido! Te escribimos en menos de 24 horas laborables para buscar hueco para el diagnóstico.",
     };
   } catch (error) {
     if (error instanceof InvalidLeadError) {

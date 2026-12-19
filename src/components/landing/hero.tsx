@@ -16,9 +16,8 @@ export function Hero() {
           </h1>
           <p className="mt-6 max-w-xl text-lg text-ink-soft sm:text-xl">
             Conectamos tus programas para que los datos se muevan solos y
-            construimos el software que no encuentras hecho. Hablas siempre con{" "}
-            {site.founder}, el ingeniero que lo programa, y sabes el precio
-            antes de empezar.
+            construimos el software que no encuentras hecho. Hablas siempre con
+            el equipo que lo hace y sabes el precio antes de empezar.
           </p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
             <Link href="#contacto" className="btn btn-primary text-lg">

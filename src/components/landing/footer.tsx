@@ -9,8 +9,8 @@ export function Footer() {
         <div className="max-w-xs">
           <Logo inverted />
           <p className="mt-4 text-brand-200">
-            Automatización y software a medida para pymes. Una persona al frente
-            y un equipo de agentes detrás.
+            Automatización y software a medida para pymes, con especialistas en
+            cada área.
           </p>
         </div>
         <FooterCol title="Servicios">
@@ -38,7 +38,7 @@ export function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col gap-2 py-6 text-sm text-brand-200 md:flex-row md:justify-between">
           <p>
-            © {site.since} {site.name}. {site.legal.holder}
+            © {site.since} {site.name}
             {site.legal.taxId && ` · ${site.legal.taxId}`}
           </p>
           <p>Hecho en Valencia, con datos alojados en la Unión Europea.</p>

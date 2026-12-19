@@ -34,7 +34,6 @@ export default function HomePage() {
 
 function StructuredData() {
   const org = `${site.url}/#organization`;
-  const founder = `${site.url}/#founder`;
   const phone = site.contact.whatsapp ? `+${site.contact.whatsapp}` : undefined;
   const data = [
     {
@@ -55,7 +54,6 @@ function StructuredData() {
           },
           areaServed: { "@type": "Country", name: site.country },
           availableLanguage: "es",
-          founder: { "@id": founder },
           knowsAbout: [
             "Automatización de procesos",
             "Desarrollo de software a medida",
@@ -67,13 +65,6 @@ function StructuredData() {
             telephone: phone,
             availableLanguage: "es",
           },
-        },
-        {
-          "@type": "Person",
-          "@id": founder,
-          name: site.legal.holder,
-          jobTitle: "Fundador",
-          worksFor: { "@id": org },
         },
         {
           "@type": "WebSite",

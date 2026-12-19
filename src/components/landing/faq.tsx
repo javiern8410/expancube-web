@@ -28,7 +28,7 @@ export const faqs = [
   },
   {
     q: "¿Usáis inteligencia artificial?",
-    a: "Sí, como herramienta de trabajo: un equipo de agentes nos ayuda a desarrollar y revisar más rápido. También la incorporamos a tus automatizaciones cuando aporta (por ejemplo, para leer facturas). Cada entrega la revisa una persona.",
+    a: "Sí, cuando aporta algo concreto: por ejemplo, para leer los datos de las facturas. La usamos dentro de tus automatizaciones, con controles, y lo dudoso siempre pasa por revisión antes de darse por bueno.",
   },
   {
     q: "¿Trabajáis en toda España?",

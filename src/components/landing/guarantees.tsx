@@ -5,7 +5,7 @@ const items = [
   },
   {
     title: "Hablas con quien lo hace",
-    text: "Sin comerciales ni intermediarios: el ingeniero que lo programa te responde.",
+    text: "Sin comerciales ni intermediarios: el equipo que lo hace te responde.",
   },
   {
     title: "El código y los datos son tuyos",

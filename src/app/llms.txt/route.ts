@@ -6,7 +6,7 @@ export function GET() {
   const body = [
     `# ${site.name} · ${site.tagline}`,
     "",
-    "> Automatizamos las tareas repetitivas de pymes españolas y creamos software a medida. Precio cerrado, trato directo con el ingeniero y diagnóstico gratuito.",
+    "> Automatizamos las tareas repetitivas de pymes españolas y creamos software a medida. Precio cerrado, trato directo con el equipo que lo hace y diagnóstico gratuito.",
     "",
     `Trabajamos desde ${site.city} (${site.country}) para toda España.`,
     "",

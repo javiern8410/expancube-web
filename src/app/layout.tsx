@@ -18,7 +18,7 @@ const funnelDisplay = Funnel_Display({
 });
 
 const description =
-  "Automatizamos las tareas repetitivas de tu pyme y creamos software a medida. Precio cerrado y trato directo con el ingeniero. Diagnóstico gratuito.";
+  "Automatizamos las tareas repetitivas de tu pyme y creamos software a medida. Precio cerrado y trato directo con el equipo que lo hace. Diagnóstico gratuito.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

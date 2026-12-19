@@ -5,7 +5,7 @@ import { Section } from "./section";
 const rows: [string, string, string, string][] = [
   [
     "Con quién hablas",
-    "Con el ingeniero que lo programa",
+    "Con el equipo que lo hace",
     "Con un comercial o un jefe de proyecto",
     "Con nadie: lo haces tú",
   ],
@@ -39,8 +39,8 @@ export function About() {
   return (
     <Section
       id="nosotros"
-      eyebrow="Quién está detrás"
-      title="Una persona al frente y un equipo de agentes detrás"
+      eyebrow="Quiénes somos"
+      title="Un equipo especializado en cada parte del proyecto"
     >
       <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
         <div>
@@ -49,25 +49,27 @@ export function About() {
               <ExpancubeSymbol className="size-10" />
             </span>
             <div>
-              <p className="font-display text-xl font-bold">{site.founder}</p>
-              <p className="text-ink-soft">Fundador e ingeniero de software</p>
+              <p className="font-display text-xl font-bold">{site.name}</p>
+              <p className="text-ink-soft">
+                Automatización y software a medida
+              </p>
             </div>
           </div>
           <div className="mt-7 flex flex-col gap-4 text-lg text-ink-soft">
             <p>
-              Expancube es un estudio pequeño a propósito. Soy {site.founder},
-              ingeniero de software, y me ocupo personalmente de cada proyecto:
-              desde la primera llamada hasta que lo dejo funcionando.
+              {site.name} es un estudio pequeño a propósito. Cada proyecto lo
+              lleva el mismo equipo desde la primera llamada hasta que lo
+              dejamos funcionando, sin pasar de mano en mano.
             </p>
             <p>
-              Trabajo con un equipo de agentes de inteligencia artificial
-              especializados en desarrollo, diseño, textos y revisión legal. Eso
-              me permite entregar en semanas lo que a una agencia le lleva
+              Tenemos especialistas en cada área que ofrecemos: automatización,
+              desarrollo de software, diseño, textos y cumplimiento legal. Eso
+              nos permite entregar en semanas lo que a una agencia le lleva
               meses, y cobrar como lo que somos: un estudio pequeño.
             </p>
             <p>
-              Lo que no cambia: cada decisión la reviso yo y tú siempre sabes
-              con quién hablas.
+              Lo que no cambia: cada entrega se revisa antes de llegarte y
+              siempre sabes con quién hablas.
             </p>
           </div>
         </div>
