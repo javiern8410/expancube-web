@@ -41,7 +41,7 @@ export const site = {
     address: "" as string,
     // Solo si es una sociedad: "Inscrita en el Registro Mercantil de ..., tomo, folio, hoja".
     registry: "",
-    lastUpdated: "12 de diciembre de 2026",
+    lastUpdated: "19 de diciembre de 2026",
   },
 } as const;
 

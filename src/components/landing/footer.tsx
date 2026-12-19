@@ -16,7 +16,10 @@ export function Footer() {
         <FooterCol title="Servicios">
           <FooterLink href="/#servicios">Automatización empresarial</FooterLink>
           <FooterLink href="/#servicios">Software a medida</FooterLink>
-          <FooterLink href="/#ejemplos">Ejemplos</FooterLink>
+          <FooterLink href="/soluciones/de-excel-a-aplicacion-a-medida">
+            De Excel a una aplicación
+          </FooterLink>
+          <FooterLink href="/#calculadora">Calculadora de ahorro</FooterLink>
           <FooterLink href="/#como-trabajamos">Cómo trabajamos</FooterLink>
         </FooterCol>
         <FooterCol title="Contacto">

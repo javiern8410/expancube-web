@@ -43,6 +43,15 @@ export default function CookiesPage() {
         web.
       </p>
 
+      <h2>Medición de visitas sin cookies</h2>
+      <p>
+        Usamos Vercel Web Analytics para saber cuántas personas visitan la web y
+        qué páginas les resultan útiles. No instala cookies ni guarda nada en tu
+        navegador: cada visita se agrupa con un identificador calculado a partir
+        de la propia petición, que se renueva cada día, así que no podemos
+        reconocerte en otra visita ni en otra web. Solo vemos datos agregados.
+      </p>
+
       <h2>Enlaces externos</h2>
       <p>
         Si pulsas en WhatsApp, LinkedIn o en un enlace de reserva, sales de esta
@@ -51,9 +60,9 @@ export default function CookiesPage() {
 
       <h2>Si esto cambia</h2>
       <p>
-        Si en el futuro añadimos analítica o cualquier cookie no necesaria,
-        actualizaremos esta política y te pediremos permiso antes de instalarla,
-        con la opción de rechazarla tan fácilmente como aceptarla.
+        Si en el futuro añadimos cualquier cookie no necesaria, actualizaremos
+        esta política y te pediremos permiso antes de instalarla, con la opción
+        de rechazarla tan fácilmente como aceptarla.
       </p>
       <p>
         Más información sobre cómo tratamos tus datos en la{" "}

@@ -7,17 +7,19 @@ import { Guarantees } from "@/components/landing/guarantees";
 import { Hero } from "@/components/landing/hero";
 import { Pains } from "@/components/landing/pains";
 import { Process } from "@/components/landing/process";
+import { SavingsCalculator } from "@/components/landing/savings-calculator";
 import { Services } from "@/components/landing/services";
 import { site } from "@/config/site";
 
 // Section order follows the buyer's questions: what is it, can I trust it, do I have
-// this problem, what do you do, how, who are you, how much, doubts, how do I start.
+// this problem (and what it costs), what do you do, how, who are you, how much, doubts, how do I start.
 export default function HomePage() {
   return (
     <main id="contenido">
       <Hero />
       <Guarantees />
       <Pains />
+      <SavingsCalculator />
       <Services />
       <Examples />
       <Process />

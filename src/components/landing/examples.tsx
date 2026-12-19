@@ -1,14 +1,17 @@
+import Link from "next/link";
 import { Section } from "./section";
 
 const examples = [
   {
     area: "Administración",
     title: "Facturas de proveedores sin teclear",
+    slug: "automatizar-facturas-de-proveedores",
     text: "Llegan al correo, se leen y se registran en la contabilidad. Tú solo revisas las dudosas.",
   },
   {
     area: "Ventas",
     title: "Presupuestos en minutos",
+    slug: "automatizar-presupuestos",
     text: "Rellenas un formulario y sale el PDF con tu imagen, se envía y queda el seguimiento programado.",
   },
   {
@@ -19,6 +22,7 @@ const examples = [
   {
     area: "Dirección",
     title: "El informe del lunes, hecho",
+    slug: "automatizar-informes",
     text: "Ventas, cobros y pedidos de la semana en tu correo, con los mismos números para todos.",
   },
   {
@@ -55,6 +59,14 @@ export function Examples() {
             </div>
             <h3 className="mt-5 text-xl">{ex.title}</h3>
             <p className="mt-2 text-ink-soft">{ex.text}</p>
+            {"slug" in ex && ex.slug && (
+              <Link
+                href={`/soluciones/${ex.slug}`}
+                className="mt-4 inline-block py-1 font-semibold text-brand-700 underline-offset-4 hover:underline"
+              >
+                Cómo funciona<span className="sr-only">: {ex.title}</span> →
+              </Link>
+            )}
           </li>
         ))}
       </ul>

@@ -1,4 +1,5 @@
 import { site } from "@/config/site";
+import { useCases } from "@/features/use-cases/content";
 
 // Short summary of the site for AI assistants (llmstxt.org).
 export function GET() {
@@ -12,6 +13,10 @@ export function GET() {
     "## Páginas",
     "",
     `- [Inicio: servicios, ejemplos, forma de trabajar y preguntas frecuentes](${site.url}/)`,
+    ...useCases.map(
+      (u) =>
+        `- [${u.title}](${site.url}/soluciones/${u.slug}): ${u.description}`,
+    ),
     `- [Aviso legal](${site.url}/aviso-legal)`,
     `- [Política de privacidad](${site.url}/privacidad)`,
     `- [Política de cookies](${site.url}/cookies)`,

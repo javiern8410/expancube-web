@@ -38,6 +38,12 @@ export default function PrivacidadPage() {
           navegador, página desde la que llegas), que el proveedor de
           alojamiento usa por seguridad.
         </li>
+        <li>
+          Estadísticas de visitas: qué páginas se ven, desde qué tipo de
+          dispositivo y país, y de qué web se llega. Se recogen sin cookies y de
+          forma agregada: no sabemos quién eres ni podemos seguirte entre días o
+          entre webs.
+        </li>
       </ul>
       <p>
         No tratamos categorías especiales de datos ni datos de menores de 14
@@ -88,6 +94,14 @@ export default function PrivacidadPage() {
             <td>Interés legítimo (art. 6.1.f RGPD)</td>
             <td>El imprescindible para ese fin</td>
           </tr>
+          <tr>
+            <td>Contar las visitas y saber qué contenidos son útiles</td>
+            <td>Interés legítimo (art. 6.1.f RGPD)</td>
+            <td>
+              Solo se guardan datos agregados; el identificador técnico de cada
+              visita se borra a diario
+            </td>
+          </tr>
         </tbody>
       </table>
       <p>
@@ -104,8 +118,8 @@ export default function PrivacidadPage() {
       </p>
       <ul>
         <li>
-          Alojamiento de la web: Vercel Inc. (funciones en la región de
-          Fráncfort, Alemania).
+          Alojamiento de la web y estadísticas de visitas: Vercel Inc.
+          (funciones en la región de Fráncfort, Alemania).
         </li>
         <li>Base de datos: Neon (región de Fráncfort, Alemania).</li>
         <li>
@@ -148,8 +162,9 @@ export default function PrivacidadPage() {
 
       <h2>7. Cookies</h2>
       <p>
-        Esta web no usa cookies de analítica ni de publicidad. Lo explicamos en
-        la <Link href="/cookies">política de cookies</Link>.
+        Esta web no usa cookies de analítica ni de publicidad. Las estadísticas
+        de visitas se miden sin cookies. Lo explicamos en la{" "}
+        <Link href="/cookies">política de cookies</Link>.
       </p>
 
       <h2>8. Cambios</h2>

@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { Funnel_Display, Funnel_Sans } from "next/font/google";
 import { site } from "@/config/site";
@@ -47,7 +48,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="es"
       className={`${funnelSans.variable} ${funnelDisplay.variable} antialiased`}
     >
-      <body className="flex min-h-dvh flex-col">{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        {children}
+        {/* Cookieless, aggregated visit counts (see /cookies and /privacidad). */}
+        <Analytics />
+      </body>
     </html>
   );
 }
