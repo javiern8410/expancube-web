@@ -14,7 +14,6 @@ export const site = {
   name: "Expancube",
   tagline: "Automatización y software a medida para pymes",
   url: siteUrl,
-  founder: "Javier",
   // Ciudad desde la que se trabaja (en remoto para toda España).
   city: "Valencia",
   country: "España",
