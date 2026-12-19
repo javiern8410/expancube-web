@@ -30,4 +30,4 @@ Web corporativa (landing) de Expancube, creada a partir de `expancube-starter`. 
 
 - Textos en español de España, tono de `cubecompany/docs/marca/tono-de-voz.md`. Sin cifras, clientes ni testimonios inventados.
 - Datos de empresa y contacto solo en `src/config/site.ts`.
-- Sin cookies no necesarias. Si se añade analítica, hace falta banner de consentimiento y actualizar `/cookies`.
+- Sin cookies no necesarias. Si se añade analítica, comprobar si cumple la exención de la AEPD para medición de audiencia (Guía de enero de 2024); si no la cumple, banner de consentimiento. En ambos casos, actualizar `/cookies` y `/privacidad`. Hoy usamos Vercel Web Analytics, que la cumple: solo contar visitas, sin eventos con datos personales.

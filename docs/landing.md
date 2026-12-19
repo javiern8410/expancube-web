@@ -26,7 +26,7 @@ Además: barra fija en móvil con "Diagnóstico gratis" + WhatsApp, botón en la
 ## Lo que no hemos puesto, a propósito
 
 - Testimonios, logos de clientes, cifras de horas ahorradas o precios: no los tenemos y no se inventan (`PRODUCT.md`). Cuando haya los primeros casos reales, añadir una sección de casos entre Ejemplos y Proceso.
-- Analítica: no hay cookies no necesarias, así que no hace falta banner. Si se añade, usar una analítica sin cookies (Plausible, Umami) o poner banner de consentimiento.
+- Analítica: Vercel Web Analytics, sin cookies y dentro de la exención de la AEPD para medición de audiencia, así que no hay banner. Si se añade algo que no cumpla la exención (Google Analytics, píxeles, vídeos de YouTube, chats de terceros), poner banner de consentimiento.
 
 ## Variantes de titular para probar (copywriter)
 
